@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>استوديو الأكواد – HTML / CSS / JS</title>
+<meta name="claude:search" content="محرر أكواد على الويب بشكل CodePen القديم: ثلاث خانات HTML وCSS وJavaScript بتلوين للكود وزر تشغيل واحد ومعاينة حية وكونسول. ترفع ملفات HTML أو CSS أو JS أو صور وتستدعيها بأسمائها. تصميم داكن.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#1d1e22;--bar:#131417;--head:#2c303a;--line:#3a3f4b;--ink:#e6e8ef;--mute:#8a90a3;--green:#47cf73;--html:#ff5a3c;--css:#3b8cff;--js:#f5c518;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:var(--bar);border-bottom:1px solid #000}
+h1{font-size:16px;margin:0;margin-inline-end:auto;letter-spacing:.3px}
+button,label.btn{font:inherit;font-size:13px;font-weight:600;border:0;background:var(--head);color:var(--ink);padding:7px 14px;border-radius:6px;cursor:pointer}
+button:hover,label.btn:hover{background:var(--line)}
+.run{background:var(--green);color:#06210f;font-size:14px;padding:8px 22px}.run:hover{background:#5ee088}
+.auto{font-size:12px;color:var(--mute);display:flex;gap:5px;align-items:center}
+#files{display:flex;flex-wrap:wrap;gap:6px}
+#files:not(:empty){padding:6px 12px;background:var(--bar);border-bottom:1px solid #000}
+.chip{font-size:12px;background:var(--head);border-radius:99px;padding:3px 6px 3px 10px;direction:ltr;display:flex;gap:6px;align-items:center}
+.chip b{cursor:pointer;color:var(--mute)}
+.mtabs{display:flex;background:var(--head);direction:ltr}.mtabs button{flex:1;border-radius:0;background:none;padding:13px 0;font-size:16px;color:var(--mute);border-bottom:4px solid transparent}.mtabs button.on{color:#fff;background:#23262e}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.editors{display:flex;height:45%;min-height:0;border-bottom:3px solid #000}
+.editors.hide{display:none}
+.sp{flex:none;height:18px;background:var(--head);cursor:row-resize;touch-action:none;display:flex;align-items:center;justify-content:center}
+.sp::after{content:"";width:56px;height:4px;border-radius:2px;background:var(--mute)}
+.tabs .sz{margin:4px 3px;padding:4px 10px;border-radius:6px;background:var(--line);color:var(--ink);border-bottom:0}
+#big{margin-inline-start:auto!important}
+.pane{flex:1;min-width:0;display:none;flex-direction:column;border-inline-start:1px solid #000}
+.editors[data-a="h"] .pane.h,.editors[data-a="c"] .pane.c,.editors[data-a="j"] .pane.j,.editors[data-a="all"] .pane{display:flex}
+.pane.big{flex:3}
+.pane header{padding:0;background:var(--head);border:0;border-top:3px solid var(--c);flex-wrap:nowrap;direction:ltr;gap:0}
+.pane header span{font-weight:700;font-size:13px;padding:6px 12px;color:var(--c);flex:1;letter-spacing:.5px}
+.pane header button{background:none;padding:6px 10px;color:var(--mute);border-radius:0}
+.code{position:relative;flex:1;min-height:0;background:#1d1e22;direction:ltr}
+.code pre,.code textarea{position:absolute;inset:0;margin:0;padding:12px 14px;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre;tab-size:2;text-align:left;border:0;letter-spacing:0;word-spacing:0}
+.code pre{display:none}
+.code textarea{background:#1d1e22;color:#f2f4fa;caret-color:#fff;resize:none;outline:0;overflow:auto;width:100%;height:100%}
+.code textarea::selection{background:#3b4a78;color:#fff}
+.t{color:#f07178}.a{color:#ffcb6b}.s{color:#c3e88d}.c{color:#6b7394;font-style:italic}.k{color:#c792ea}.n{color:#f78c6c}.f{color:#82aaff}.p{color:#82aaff}
+.out{flex:1;min-height:0;display:flex;flex-direction:column}
+.tabs{display:flex;background:var(--head);direction:rtl}
+.tabs button{border-radius:0;background:none;color:var(--mute);padding:6px 16px;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--green)}
+.view{flex:1;min-height:0;display:none}
+.view.on{display:block}
+iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+#con,#full{height:100%;width:100%;margin:0;overflow:auto;padding:10px 12px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap;background:#1d1e22;color:var(--ink);border:0;resize:none;display:block}
+.l-error{color:#ff6b7a}.l-warn{color:var(--js)}.l-info{color:var(--css)}.hint{color:var(--mute);font-family:system-ui,sans-serif}
+@media (max-width:820px){.editors{height:42%}.pane{border:0}.pane header button{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ استوديو الأكواد</h1>
+  <label class="auto"><input type="checkbox" id="auto" checked> تلقائي</label>
+  <button id="tpl">📄 قالب</button>
+  <label class="btn">📂 ارفع ملف<input type="file" id="file" multiple hidden></label>
+  <button id="exp">⬇ تصدير ZIP</button>
+  <button class="run" id="run">▶ تشغيل الكل</button>
+</header>
+<div id="files"></div>
+<main>
+  <div class="mtabs" id="mt">
+    <button data-p="h" class="on" style="border-bottom-color:var(--html)">HTML</button>
+    <button data-p="c">CSS</button>
+    <button data-p="j">JS</button>
+    <button data-p="all">الكل</button>
+  </div>
+  <section class="editors" id="ed" data-a="h">
+    <div class="pane h" style="--c:var(--html)"><header><span>HTML</span><button data-big title="تكبير">⤢</button></header><div class="code"><pre id="hp"></pre><textarea id="h" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div></div>
+    <div class="pane c" style="--c:var(--css)"><header><span>CSS</span><button data-big title="تكبير">⤢</button></header><div class="code"><pre id="cp"></pre><textarea id="c" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div></div>
+    <div class="pane j" style="--c:var(--js)"><header><span>JS</span><button data-big title="تكبير">⤢</button></header><div class="code"><pre id="jp"></pre><textarea id="j" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div></div>
+  </section>
+  <div class="sp" id="sp" title="اسحب لتكبير أو تصغير المعاينة"></div>
+  <section class="out">
+    <div class="tabs">
+      <button class="on" data-v="prev">المعاينة</button>
+      <button data-v="cons">الكونسول</button>
+      <button data-v="fullv">الملف الكامل</button>
+      <button class="sz" id="big">＋ كبّر</button>
+      <button class="sz" id="small">－ صغّر</button>
+      <button class="sz" id="full-p">⛶ كامل</button>
+    </div>
+    <div class="view on" id="prev"><iframe id="fr" sandbox="allow-scripts allow-modals allow-forms allow-popups" title="معاينة"></iframe></div>
+    <div class="view" id="cons"><div id="con"><span class="hint">رسائل console.log والأخطاء هتظهر هنا.</span></div></div>
+    <div class="view" id="fullv"><textarea id="full" readonly spellcheck="false"></textarea></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const files = {};
+const DEF = {
+h: '<h1>أهلاً بيك 👋</h1>\n<p id="msg">دوس على الزرار</p>\n<button id="btn">اضغط هنا</button>',
+c: 'body{font-family:sans-serif;text-align:center;padding:40px;background:#f0f4ff}\nbutton{padding:10px 24px;font-size:18px;border:0;border-radius:10px;background:#5b5bf0;color:#fff;cursor:pointer}',
+j: 'let n = 0;\nconst btn = document.getElementById("btn");\nbtn.onclick = () => {\n  n++;\n  document.getElementById("msg").textContent = "عدد الضغطات: " + n;\n  console.log("ضغطة رقم", n);\n};'
+};
+const ed = {h:$('h'), c:$('c'), j:$('j')};
+const pre = {h:$('hp'), c:$('cp'), j:$('jp')};
+
+// تلوين الكود
+const E = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const LANG = {
+ h:{re:/(<!--[\s\S]*?-->)|(<\/?[\w-]+)|("[^"]*"|'[^']*')|(\b[\w-]+(?==))|(\/?>)/g, cls:['c','t','s','a','t']},
+ c:{re:/(\/\*[\s\S]*?\*\/)|("[^"]*"|'[^']*')|(@[\w-]+)|(#[0-9a-fA-F]{3,8}\b|-?\d*\.?\d+(?:px|%|em|rem|vh|vw|s|deg)?\b)|([a-z-]+(?=\s*:))|([.#][\w-]+|\b(?:body|html|button|h[1-6]|p|div|span|a|ul|li|img|input|header|main|footer)\b(?=[^{};]*\{))/gi, cls:['c','s','k','n','p','t']},
+ j:{re:/(\/\/.*|\/\*[\s\S]*?\*\/)|(`[\s\S]*?`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b(?:const|let|var|function|return|if|else|for|while|new|class|async|await|true|false|null|undefined|this|of|in|switch|case|break|try|catch|throw)\b)|(\b\d+\.?\d*\b)|(\b[A-Za-z_$][\w$]*(?=\())/g, cls:['c','s','k','n','f']}
+};
+function hl(k){
+  const {re,cls}=LANG[k], code=ed[k].value; let out='',last=0,m; re.lastIndex=0;
+  while((m=re.exec(code))){
+    out+=E(code.slice(last,m.index));
+    const g=m.slice(1).findIndex(x=>x!==undefined);
+    out+='<span class="'+cls[g]+'">'+E(m[0])+'</span>'; last=re.lastIndex;
+    if(m[0]==='') re.lastIndex++;
+  }
+  pre[k].innerHTML=out+E(code.slice(last))+'\n';
+  pre[k].scrollTop=ed[k].scrollTop; pre[k].scrollLeft=ed[k].scrollLeft;
+}
+
+function save(){ try{ localStorage.setItem('cs2', JSON.stringify({h:ed.h.value,c:ed.c.value,j:ed.j.value})) }catch(e){} }
+function load(){ let d=null; try{ d=JSON.parse(localStorage.getItem('cs2')||'null') }catch(e){}
+  d=d||DEF; ed.h.value=d.h; ed.c.value=d.c; ed.j.value=d.j; }
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+
+function build(){
+  let h=ed.h.value, c=ed.c.value, j=ed.j.value;
+  const style = c.trim() ? '<style>\n'+c+'\n</style>' : '';
+  const script = j.trim() ? '<script>\n'+j+'\n<\/script>' : '';
+  let doc;
+  if(/<html[\s>]/i.test(h)){
+    doc = /<\/head>/i.test(h) ? h.replace(/<\/head>/i, style+'\n</head>') : style+h;
+    doc = /<\/body>/i.test(doc) ? doc.replace(/<\/body>/i, script+'\n</body>') : doc+script;
+  } else {
+    doc = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>صفحتي</title>\n'+style+'\n</head>\n<body>\n'+h+'\n'+script+'\n</body>\n</html>';
+  }
+  return doc;
+}
+function resolve(doc){
+  for(const [name,f] of Object.entries(files)){
+    const n=esc(name);
+    if(f.ext==='css') doc=doc.replace(new RegExp('<link[^>]*href=["\']'+n+'["\'][^>]*>','gi'),()=>'<style>'+f.text+'</style>');
+    if(f.ext==='js') doc=doc.replace(new RegExp('<script[^>]*src=["\']'+n+'["\'][^>]*>\\s*<\/script>','gi'),()=>'<script>'+f.text+'<\/script>');
+    doc=doc.split('"'+name+'"').join('"'+f.url+'"').split("'"+name+"'").join("'"+f.url+"'").split('('+name+')').join('('+f.url+')');
+  }
+  return doc;
+}
+const BRIDGE='<script>["log","warn","error","info"].forEach(function(k){var o=console[k];console[k]=function(){o.apply(console,arguments);var t=[].map.call(arguments,function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ");parent.postMessage({__c:k,t:t},"*")}});addEventListener("error",function(e){parent.postMessage({__c:"error",t:e.message+" (سطر "+e.lineno+")"},"*")});<\/script>';
+function run(){
+  save(); $('con').innerHTML='';
+  const doc=build(), out=resolve(doc);
+  $('fr').srcdoc = /<head[^>]*>/i.test(out) ? out.replace(/<head[^>]*>/i,m=>m+BRIDGE) : BRIDGE+out;
+  $('full').value=doc;
+}
+function log(k,t){ const d=document.createElement('div'); d.className='l-'+k; d.textContent=(k==='log'?'› ':k==='error'?'✖ ':k==='warn'?'⚠ ':'ℹ ')+t; $('con').appendChild(d); }
+addEventListener('message',e=>{ if(e.data&&e.data.__c) log(e.data.__c,e.data.t); });
+
+const rd=(f,mode)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;mode==='url'?r.readAsDataURL(f):r.readAsText(f)});
+async function addFile(f){
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  const url=await rd(f,'url'); let text='';
+  if(['html','htm','css','js','txt','json','svg'].includes(ext)) text=await rd(f);
+  files[f.name]={ext:ext==='htm'?'html':ext,text,url};
+  if(ext==='html'||ext==='htm'){
+    const d=new DOMParser().parseFromString(text,'text/html');
+    const css=[...d.querySelectorAll('style')].map(s=>{const t=s.textContent;s.remove();return t}).join('\n');
+    const js=[...d.querySelectorAll('script:not([src])')].map(s=>{const t=s.textContent;s.remove();return t}).join('\n');
+    const ext2=[...d.head.querySelectorAll('link[href],script[src]')].map(x=>{const o=x.outerHTML;x.remove();return o}).join('\n');
+    ed.h.value=(ext2?ext2+'\n':'')+d.body.innerHTML.trim(); ed.c.value=css.trim(); ed.j.value=js.trim();
+  } else if(ext==='css') ed.c.value=text;
+  else if(ext==='js') ed.j.value=text;
+}
+function chips(){
+  $('files').innerHTML='';
+  Object.keys(files).forEach(n=>{
+    const s=document.createElement('span'); s.className='chip'; s.title='اكتب الاسم ده في الكود عشان تستدعي الملف'; s.textContent=n+' ';
+    const x=document.createElement('b'); x.textContent='×'; x.onclick=()=>{delete files[n];chips();run()};
+    s.appendChild(x); $('files').appendChild(s);
+  });
+}
+function refresh(){ ['h','c','j'].forEach(hl) }
+$('file').addEventListener('change',async e=>{
+  for(const f of e.target.files){ try{await addFile(f)}catch(err){log('error','تعذّر قراءة '+f.name)} }
+  e.target.value=''; chips(); refresh(); run();
+});
+$('tpl').onclick=()=>{
+  ed.h.value='<header>\n  <h1>موقعي الأول</h1>\n</header>\n<main>\n  <p>ده ملف HTML كامل.</p>\n  <button id="b">جرّب</button>\n</main>';
+  ed.c.value='*{box-sizing:border-box}\nbody{margin:0;font-family:sans-serif;background:#101322;color:#fff}\nheader{padding:24px;text-align:center;background:#5b5bf0}\nmain{padding:24px;text-align:center}\nbutton{padding:10px 22px;border:0;border-radius:10px;background:#2fd49a;font-size:16px;cursor:pointer}';
+  ed.j.value='document.getElementById("b").addEventListener("click", () => {\n  alert("شغّال! 🎉");\n});';
+  refresh(); run();
+};
+
+// تبويبات المعاينة
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
+});
+// تبديل HTML / CSS / JS على الموبايل
+const COL={h:'var(--html)',c:'var(--css)',j:'var(--js)',all:'var(--green)'};
+document.querySelectorAll('#mt button').forEach(b=>b.onclick=()=>{
+  $('ed').dataset.a=b.dataset.p;
+  document.querySelectorAll('#mt button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.style.borderBottomColor=on?COL[x.dataset.p]:'transparent'});
+  if(ed[b.dataset.p]) ed[b.dataset.p].focus();
+});
+// تكبير خانة على الكمبيوتر
+document.querySelectorAll('[data-big]').forEach(b=>b.onclick=()=>{
+  const p=b.closest('.pane'), was=p.classList.contains('big');
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('big'));
+  if(!was) p.classList.add('big');
+});
+Object.keys(ed).forEach(k=>{
+  const t=ed[k]; let tm;
+  t.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();t.setRangeText('  ',t.selectionStart,t.selectionEnd,'end');hl(k)}
+    if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}
+  });
+  t.addEventListener('input',()=>{ hl(k); if($('auto').checked){clearTimeout(tm);tm=setTimeout(run,600)} else save() });
+  t.addEventListener('scroll',()=>{ pre[k].scrollTop=t.scrollTop; pre[k].scrollLeft=t.scrollLeft });
+});
+// التحكم في حجم المعاينة
+let pct=45;
+function setH(p){
+  const s=$('ed'); pct=Math.max(0,Math.min(88,p));
+  if(pct<6){s.classList.add('hide')} else {s.classList.remove('hide'); s.style.height=pct+'%'}
+}
+$('big').onclick=()=>setH(pct-12);
+$('small').onclick=()=>setH(Math.max(pct,0)+12);
+$('full-p').onclick=()=>{ if($('ed').classList.contains('hide')) setH(45); else setH(0) };
+const sp=$('sp');
+sp.addEventListener('pointerdown',e=>{sp.setPointerCapture(e.pointerId);sp.dataset.d=1});
+sp.addEventListener('pointermove',e=>{
+  if(!sp.dataset.d) return;
+  const top=$('mt').getBoundingClientRect().bottom, h=document.querySelector('main').getBoundingClientRect().height;
+  setH((e.clientY-top-9)/h*100);
+});
+sp.addEventListener('pointerup',()=>{delete sp.dataset.d});
+sp.addEventListener('pointercancel',()=>{delete sp.dataset.d});
+// تصدير ZIP
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function makeZip(list){
+  const enc=new TextEncoder(), parts=[], cen=[]; let off=0;
+  const now=new Date();
+  const dt=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+  const tm=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
+  for(const f of list){
+    const nm=enc.encode(f.name), crc=crc32(f.data), sz=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);
+    lh.setUint16(10,tm,true);lh.setUint16(12,dt,true);lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);
+    lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),nm,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);
+    ch.setUint16(12,tm,true);ch.setUint16(14,dt,true);ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);
+    ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cen.push(new Uint8Array(ch.buffer),nm);
+    off+=30+nm.length+sz;
+  }
+  let cs=0; cen.forEach(x=>cs+=x.length);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,list.length,true);end.setUint16(10,list.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(end.buffer)],{type:'application/zip'});
+}
+const dataBytes=u=>{const b=atob(u.split(',')[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
+function projectIndex(){
+  const h=ed.h.value;
+  const css=ed.c.value.trim()?'<link rel="stylesheet" href="style.css">':'';
+  const js=ed.j.value.trim()?'<script src="script.js"><\/script>':'';
+  if(/<html[\s>]/i.test(h)){
+    const d=/<\/head>/i.test(h)?h.replace(/<\/head>/i,css+'\n</head>'):css+h;
+    return /<\/body>/i.test(d)?d.replace(/<\/body>/i,js+'\n</body>'):d+js;
+  }
+  return '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>صفحتي</title>\n'+css+'\n</head>\n<body>\n'+h+'\n'+js+'\n</body>\n</html>';
+}
+let DL=null;
+(async()=>{ try{ DL=await window.claude.use('downloads') }catch(e){} })();
+function flash(t){ const b=$('exp'); b.textContent=t; setTimeout(()=>{b.textContent='⬇ تصدير ZIP'},2800) }
+$('exp').onclick=async()=>{
+  if(!DL){ flash('التصدير مش متاح هنا'); return }
+  const enc=new TextEncoder();
+  const list=[{name:'index.html',data:enc.encode(projectIndex())}];
+  if(ed.c.value.trim()) list.push({name:'style.css',data:enc.encode(ed.c.value)});
+  if(ed.j.value.trim()) list.push({name:'script.js',data:enc.encode(ed.j.value)});
+  Object.entries(files).forEach(([n,f])=>{
+    if(f.ext==='html'||['index.html','style.css','script.js'].includes(n)) return;
+    list.push({name:n,data:dataBytes(f.url)});
+  });
+  try{ await DL.save({filename:'project.zip',data:makeZip(list)}); flash('✔ تم التصدير') }
+  catch(e){ if(!e||e.code!=='declined') flash('تعذّر التصدير') }
+};
+$('run').onclick=run;
+load(); refresh(); run();
+</script>
+</body>
+</html>
